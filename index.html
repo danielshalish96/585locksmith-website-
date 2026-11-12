@@ -170,7 +170,7 @@
 <main id="main-content">
   <section aria-labelledby="hero-heading" style="position:relative;padding:72px 24px 88px;background:radial-gradient(ellipse at top right, var(--navy-3), var(--navy) 60%);overflow:hidden;">
     <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:48px;align-items:center;">
-      <div style="display:grid;grid-template-columns:{{ heroGridCols }};gap:48px;align-items:center;">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:48px;align-items:center;">
         <div style="max-width:640px;">
           <p style="color:var(--gold-2);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;margin-bottom:16px;">ROCHESTER, FAMILY-OWNED LOCKSMITH</p>
           <h1 id="hero-heading" style="font-size:clamp(34px,5.5vw,58px);font-weight:900;line-height:1.08;color:var(--cream);margin-bottom:20px;">Locked Out in Rochester? <span style="color:var(--gold);">We're On Our Way.</span></h1>
@@ -217,36 +217,94 @@
         <p style="color:var(--muted);font-size:16px;line-height:1.6;">From emergency car and house lockouts to residential rekeying and commercial locksmith solutions — our Rochester team handles it fast and does it right.</p>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;">
-        <sc-for list="{{ services }}" as="svc" hint-placeholder-count="6">
-          <div style="background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:32px 26px;">
-            <div style="width:52px;height:52px;border-radius:12px;background:rgba(168,118,10,0.10);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
-              <i class="{{ svc.icon }}" style="color:var(--gold);font-size:22px;" aria-hidden="true"></i>
-            </div>
-            <h3 style="color:var(--cream);font-size:19px;font-weight:700;margin-bottom:10px;">{{ svc.title }}</h3>
-            <p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;">{{ svc.desc }}</p>
+        <div style="background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:32px 26px;">
+          <div style="width:52px;height:52px;border-radius:12px;background:rgba(168,118,10,0.10);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+            <i class="fa-solid fa-car" style="color:var(--gold);font-size:22px;" aria-hidden="true"></i>
           </div>
-        </sc-for>
+          <h3 style="color:var(--cream);font-size:19px;font-weight:700;margin-bottom:10px;">Car Lockout</h3>
+          <p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;">Locked your keys in the car? We get you back on the road fast, without damaging your vehicle.</p>
+        </div>
+        <div style="background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:32px 26px;">
+          <div style="width:52px;height:52px;border-radius:12px;background:rgba(168,118,10,0.10);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+            <i class="fa-solid fa-house" style="color:var(--gold);font-size:22px;" aria-hidden="true"></i>
+          </div>
+          <h3 style="color:var(--cream);font-size:19px;font-weight:700;margin-bottom:10px;">House Lockout</h3>
+          <p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;">Locked out of your home at 2am? We'll get you back inside safely — residential locksmith service, any hour, any day.</p>
+        </div>
+        <div style="background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:32px 26px;">
+          <div style="width:52px;height:52px;border-radius:12px;background:rgba(168,118,10,0.10);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+            <i class="fa-solid fa-key" style="color:var(--gold);font-size:22px;" aria-hidden="true"></i>
+          </div>
+          <h3 style="color:var(--cream);font-size:19px;font-weight:700;margin-bottom:10px;">Rekey Services</h3>
+          <p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;">Moved into a new place or lost track of key copies? We rekey your existing locks for less than a full replacement.</p>
+        </div>
+        <div style="background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:32px 26px;">
+          <div style="width:52px;height:52px;border-radius:12px;background:rgba(168,118,10,0.10);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+            <i class="fa-solid fa-lock" style="color:var(--gold);font-size:22px;" aria-hidden="true"></i>
+          </div>
+          <h3 style="color:var(--cream);font-size:19px;font-weight:700;margin-bottom:10px;">Lock Replacement</h3>
+          <p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;">Upgrade to stronger, more secure locks for your home or business — installed right the first time.</p>
+        </div>
+        <div style="background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:32px 26px;">
+          <div style="width:52px;height:52px;border-radius:12px;background:rgba(168,118,10,0.10);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+            <i class="fa-solid fa-vault" style="color:var(--gold);font-size:22px;" aria-hidden="true"></i>
+          </div>
+          <h3 style="color:var(--cream);font-size:19px;font-weight:700;margin-bottom:10px;">Safe Opening</h3>
+          <p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;">Jammed combination or a safe you inherited? We open it without destroying what's inside.</p>
+        </div>
+        <div style="background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:32px 26px;">
+          <div style="width:52px;height:52px;border-radius:12px;background:rgba(168,118,10,0.10);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+            <i class="fa-solid fa-building" style="color:var(--gold);font-size:22px;" aria-hidden="true"></i>
+          </div>
+          <h3 style="color:var(--cream);font-size:19px;font-weight:700;margin-bottom:10px;">Commercial Locksmith</h3>
+          <p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;">Locked out of your office or storefront? We handle commercial hardware, master key systems, and commercial lockouts.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="why-us" aria-labelledby="why-us-heading" style="padding:88px 24px;background:var(--navy-3);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
-    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:{{ whyUsGridCols }};gap:56px;align-items:start;">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start;">
       <div>
         <p style="color:var(--gold-2);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;margin-bottom:12px;">Why Rochester Trusts Us</p>
         <h2 id="why-us-heading" style="font-size:clamp(28px,4vw,38px);font-weight:800;color:var(--cream);margin-bottom:32px;">A Local Locksmith, Not a Franchise</h2>
         <div style="display:flex;flex-direction:column;gap:24px;">
-          <sc-for list="{{ whyUs }}" as="w" hint-placeholder-count="4">
-            <div style="display:flex;gap:18px;">
-              <div style="flex:none;width:44px;height:44px;border-radius:10px;background:rgba(168,118,10,0.10);display:flex;align-items:center;justify-content:center;">
-                <i class="{{ w.icon }}" style="color:var(--gold);font-size:18px;" aria-hidden="true"></i>
-              </div>
-              <div>
-                <h3 style="color:var(--cream);font-size:17px;font-weight:700;margin-bottom:4px;">{{ w.title }}</h3>
-                <p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;">{{ w.desc }}</p>
-              </div>
+          <div style="display:flex;gap:18px;">
+            <div style="flex:none;width:44px;height:44px;border-radius:10px;background:rgba(168,118,10,0.10);display:flex;align-items:center;justify-content:center;">
+              <i class="fa-solid fa-house-flag" style="color:var(--gold);font-size:18px;" aria-hidden="true"></i>
             </div>
-          </sc-for>
+            <div>
+              <h3 style="color:var(--cream);font-size:17px;font-weight:700;margin-bottom:4px;">Family-Owned &amp; Local</h3>
+              <p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;">We grew up here. 585 Locksmith is run by a Rochester family, not a national call center.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:18px;">
+            <div style="flex:none;width:44px;height:44px;border-radius:10px;background:rgba(168,118,10,0.10);display:flex;align-items:center;justify-content:center;">
+              <i class="fa-solid fa-bolt" style="color:var(--gold);font-size:18px;" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 style="color:var(--cream);font-size:17px;font-weight:700;margin-bottom:4px;">Fast Response</h3>
+              <p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;">Average arrival time around 30 minutes across the Rochester metro for car lockouts, house lockouts, and all residential and commercial calls.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:18px;">
+            <div style="flex:none;width:44px;height:44px;border-radius:10px;background:rgba(168,118,10,0.10);display:flex;align-items:center;justify-content:center;">
+              <i class="fa-solid fa-shield-halved" style="color:var(--gold);font-size:18px;" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 style="color:var(--cream);font-size:17px;font-weight:700;margin-bottom:4px;">Fully Insured &amp; Background-Checked</h3>
+              <p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;">Every technician is insured and background-checked, so you can trust who's at your door.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:18px;">
+            <div style="flex:none;width:44px;height:44px;border-radius:10px;background:rgba(168,118,10,0.10);display:flex;align-items:center;justify-content:center;">
+              <i class="fa-solid fa-hand-holding-dollar" style="color:var(--gold);font-size:18px;" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 style="color:var(--cream);font-size:17px;font-weight:700;margin-bottom:4px;">Upfront Pricing</h3>
+              <p style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;">You'll know the price before we start. No surprise fees, no upselling, ever.</p>
+            </div>
+          </div>
         </div>
       </div>
       <div style="background:var(--navy-2);border:1px solid var(--line);border-radius:16px;padding:36px 28px;">
@@ -256,7 +314,7 @@
             <p style="color:var(--muted);font-size:13px;font-weight:600;">Always Available</p>
           </div>
           <div>
-            <p style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:36px;color:var(--gold);margin-bottom:4px;">~{{ responseMinutes }}min</p>
+            <p style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:36px;color:var(--gold);margin-bottom:4px;">~30min</p>
             <p style="color:var(--muted);font-size:13px;font-weight:600;">Avg. Response Time</p>
           </div>
           <div>
@@ -287,27 +345,37 @@
     </div>
   </section>
 
-  <sc-if value="{{ showTestimonials }}" hint-placeholder-val="{{ true }}">
-    <section aria-labelledby="reviews-heading" style="padding:88px 24px;background:var(--navy);">
-      <div style="max-width:1100px;margin:0 auto;">
-        <div style="text-align:center;max-width:600px;margin:0 auto 48px;">
-          <p style="color:var(--gold-2);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;margin-bottom:12px;">Neighbors Say</p>
-          <h2 id="reviews-heading" style="font-size:clamp(26px,3.6vw,34px);font-weight:800;color:var(--cream);">What Rochester Is Saying</h2>
+  <section aria-labelledby=”reviews-heading” style=”padding:88px 24px;background:var(--navy);”>
+    <div style=”max-width:1100px;margin:0 auto;”>
+      <div style=”text-align:center;max-width:600px;margin:0 auto 48px;”>
+        <p style=”color:var(--gold-2);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;margin-bottom:12px;”>Neighbors Say</p>
+        <h2 id=”reviews-heading” style=”font-size:clamp(26px,3.6vw,34px);font-weight:800;color:var(--cream);”>What Rochester Is Saying</h2>
+      </div>
+      <div style=”display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;”>
+        <div style=”background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:28px;”>
+          <div style=”color:var(--gold);margin-bottom:14px;font-size:14px;”>
+            <i class=”fa-solid fa-star” aria-hidden=”true”></i><i class=”fa-solid fa-star” aria-hidden=”true”></i><i class=”fa-solid fa-star” aria-hidden=”true”></i><i class=”fa-solid fa-star” aria-hidden=”true”></i><i class=”fa-solid fa-star” aria-hidden=”true”></i>
+          </div>
+          <p style=”color:var(--cream);font-size:15px;line-height:1.65;margin-bottom:18px;”>”Locked out at 11pm with the baby asleep in her car seat. They were at our house in Greece in under 25 minutes.”</p>
+          <p style=”color:var(--muted);font-size:13px;font-weight:700;”>Sarah M., Greece</p>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
-          <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="3">
-            <div style="background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:28px;">
-              <div style="color:var(--gold);margin-bottom:14px;font-size:14px;">
-                <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
-              </div>
-              <p style="color:var(--cream);font-size:15px;line-height:1.65;margin-bottom:18px;">“{{ t.quote }}”</p>
-              <p style="color:var(--muted);font-size:13px;font-weight:700;">{{ t.name }}, {{ t.town }}</p>
-            </div>
-          </sc-for>
+        <div style=”background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:28px;”>
+          <div style=”color:var(--gold);margin-bottom:14px;font-size:14px;”>
+            <i class=”fa-solid fa-star” aria-hidden=”true”></i><i class=”fa-solid fa-star” aria-hidden=”true”></i><i class=”fa-solid fa-star” aria-hidden=”true”></i><i class=”fa-solid fa-star” aria-hidden=”true”></i><i class=”fa-solid fa-star” aria-hidden=”true”></i>
+          </div>
+          <p style=”color:var(--cream);font-size:15px;line-height:1.65;margin-bottom:18px;”>”Rekeyed our whole house after we bought it in Pittsford. Fair price, showed up on time, explained everything.”</p>
+          <p style=”color:var(--muted);font-size:13px;font-weight:700;”>Dave R., Pittsford</p>
+        </div>
+        <div style=”background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:28px;”>
+          <div style=”color:var(--gold);margin-bottom:14px;font-size:14px;”>
+            <i class=”fa-solid fa-star” aria-hidden=”true”></i><i class=”fa-solid fa-star” aria-hidden=”true”></i><i class=”fa-solid fa-star” aria-hidden=”true”></i><i class=”fa-solid fa-star” aria-hidden=”true”></i><i class=”fa-solid fa-star” aria-hidden=”true”></i>
+          </div>
+          <p style=”color:var(--cream);font-size:15px;line-height:1.65;margin-bottom:18px;”>”Our shop door jammed before opening. They had us open again in 20 minutes flat. Lifesavers.”</p>
+          <p style=”color:var(--muted);font-size:13px;font-weight:700;”>Lena T., Henrietta</p>
         </div>
       </div>
-    </section>
-  </sc-if>
+    </div>
+  </section>
 
   <section aria-labelledby="emergency-heading" style="padding:80px 24px;background:linear-gradient(135deg, var(--navy-3), var(--navy));text-align:center;border-top:1px solid var(--line);">
     <div style="max-width:760px;margin:0 auto;">
@@ -319,9 +387,13 @@
       </a>
       <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Proudly serving:</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-        <sc-for list="{{ towns }}" as="town" hint-placeholder-count="7">
-          <span style="background:var(--navy-2);border:1px solid var(--line);color:var(--cream);font-size:13px;font-weight:600;padding:8px 16px;border-radius:100px;">{{ town }}</span>
-        </sc-for>
+        <span style="background:var(--navy-2);border:1px solid var(--line);color:var(--cream);font-size:13px;font-weight:600;padding:8px 16px;border-radius:100px;">Rochester</span>
+        <span style="background:var(--navy-2);border:1px solid var(--line);color:var(--cream);font-size:13px;font-weight:600;padding:8px 16px;border-radius:100px;">Greece</span>
+        <span style="background:var(--navy-2);border:1px solid var(--line);color:var(--cream);font-size:13px;font-weight:600;padding:8px 16px;border-radius:100px;">Irondequoit</span>
+        <span style="background:var(--navy-2);border:1px solid var(--line);color:var(--cream);font-size:13px;font-weight:600;padding:8px 16px;border-radius:100px;">Brighton</span>
+        <span style="background:var(--navy-2);border:1px solid var(--line);color:var(--cream);font-size:13px;font-weight:600;padding:8px 16px;border-radius:100px;">Pittsford</span>
+        <span style="background:var(--navy-2);border:1px solid var(--line);color:var(--cream);font-size:13px;font-weight:600;padding:8px 16px;border-radius:100px;">Henrietta</span>
+        <span style="background:var(--navy-2);border:1px solid var(--line);color:var(--cream);font-size:13px;font-weight:600;padding:8px 16px;border-radius:100px;">Gates</span>
       </div>
     </div>
   </section>
@@ -369,7 +441,7 @@
   </section>
 
   <section id="contact" aria-labelledby="contact-heading" style="padding:88px 24px;background:var(--navy-3);border-top:1px solid var(--line);">
-    <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:{{ contactGridCols }};gap:56px;align-items:start;">
+    <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start;">
       <div>
         <p style="color:var(--gold-2);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;margin-bottom:12px;">Get In Touch</p>
         <h2 id="contact-heading" style="font-size:clamp(28px,4vw,38px);font-weight:800;color:var(--cream);margin-bottom:24px;">Talk to a Real Locksmith</h2>
@@ -428,11 +500,11 @@
                 <span style="display:block;color:var(--muted);font-size:13px;font-weight:600;margin-bottom:6px;">Message</span>
                 <textarea name="message" rows="4" value="{{ form.message }}" onChange="{{ onFieldChange }}" style="width:100%;background:var(--navy-3);border:1px solid var(--line);color:var(--cream);padding:13px 14px;border-radius:8px;font-size:15px;font-family:inherit;resize:vertical;"></textarea>
               </label>
-              <button type="submit" disabled="{{ formSubmitting }}" style="background:var(--gold);color:var(--on-accent);border:none;font-family:'Montserrat',sans-serif;font-weight:800;padding:16px;border-radius:8px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;opacity:{{ submitOpacity }};">
+              <button type="submit" disabled="{{ formSubmitting }}" style="background:var(--gold);color:var(--on-accent);border:none;font-family:'Montserrat',sans-serif;font-weight:800;padding:16px;border-radius:8px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;">
                 <sc-if value="{{ formSubmitting }}" hint-placeholder-val="{{ false }}">
                   <i class="fa-solid fa-circle-notch" style="animation:spin 0.8s linear infinite;" aria-hidden="true"></i>
                 </sc-if>
-                {{ submitLabel }}
+                Send My Request
               </button>
               <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
                 <p style="color:var(--danger);font-size:14px;text-align:center;margin:0;">Something went wrong sending your request. Please call us directly at <a href="tel:+15854549740" style="color:var(--danger);font-weight:700;">(585) 454-9740</a>.</p>
@@ -457,7 +529,7 @@
     <div>
       <p style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px;color:var(--cream);margin-bottom:6px;"><span style="color:var(--gold);">585</span>Locksmith</p>
       <p style="color:var(--muted);font-size:13px;margin-bottom:4px;">Rochester, NY &amp; Metro Area · <a href="tel:+15854549740" style="color:var(--muted);">(585) 454-9740</a></p>
-      <p style="color:var(--muted);font-size:13px;">© {{ currentYear }} 585 Locksmith. All rights reserved.</p>
+      <p style="color:var(--muted);font-size:13px;">© 2026 585 Locksmith. All rights reserved.</p>
     </div>
     <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:24px;">
       <a href="#services" style="color:var(--muted);text-decoration:none;font-size:14px;">Services</a>
