@@ -50,10 +50,54 @@
   "areaServed": ["Rochester, NY", "Greece, NY", "Irondequoit, NY", "Brighton, NY", "Pittsford, NY", "Henrietta, NY", "Gates, NY"],
   "openingHoursSpecification": [
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "20:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "00:00", "closes": "23:59", "description": "Emergency calls only"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "17:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "00:00", "closes": "23:59", "description": "24/7 emergency line"}
   ],
   "sameAs": []
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How fast does 585 Locksmith respond to lockouts in Rochester, NY?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Our average response time is around 30 minutes anywhere in Rochester and Monroe County — including Greece, Irondequoit, Brighton, Pittsford, Henrietta, and Gates."}
+    },
+    {
+      "@type": "Question",
+      "name": "Are you available 24/7 for emergency lockouts?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our emergency line is available 24 hours a day, 7 days a week, including nights, Saturdays, and holidays. Regular scheduled service runs Monday–Friday 8am–8pm, Saturday emergency calls only, and Sunday 9am–5pm."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do you do car lockouts in Rochester, NY?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes — car lockout is one of our most common calls. We serve all vehicle makes and models across Rochester and Monroe County and get you back in without damaging your vehicle."}
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between rekeying and replacing locks?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Rekeying changes the internal pins of your existing lock so old keys no longer work — it's faster and cheaper than a full replacement. Lock replacement is better when the hardware is damaged, worn, or you want to upgrade to a higher-security lock. We'll tell you honestly which one you need."}
+    },
+    {
+      "@type": "Question",
+      "name": "Should I rekey my locks after moving into a new house?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can't know how many copies of the previous owner's key exist. Rekeying right after move-in is the simplest and most affordable way to secure your new home in Rochester, and it usually takes less than an hour."}
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a locksmith cost in Rochester, NY?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Cost depends on the service: lockouts, rekeying, and lock replacement each have different rates. We always give you an upfront price before starting — no surprise fees. Call (585) 454-9740 for a free estimate."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do you serve Greece, Irondequoit, Pittsford, and other Rochester suburbs?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes — we cover all of Monroe County including Greece, Irondequoit, Brighton, Pittsford, Henrietta, Gates, and more. Wherever you are in the Rochester metro, help is close."}
+    }
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -278,6 +322,48 @@
         <sc-for list="{{ towns }}" as="town" hint-placeholder-count="7">
           <span style="background:var(--navy-2);border:1px solid var(--line);color:var(--cream);font-size:13px;font-weight:600;padding:8px 16px;border-radius:100px;">{{ town }}</span>
         </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-heading" style="padding:88px 24px;background:var(--navy);">
+    <div style="max-width:800px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:48px;">
+        <p style="color:var(--gold-2);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;margin-bottom:12px;">Common Questions</p>
+        <h2 id="faq-heading" style="font-size:clamp(26px,3.8vw,38px);font-weight:800;color:var(--cream);">Locksmith FAQ — Rochester, NY</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+
+        <details style="background:var(--navy-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;">
+          <summary style="padding:20px 24px;font-weight:700;font-size:16px;color:var(--cream);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">How fast do you respond to lockouts in Rochester, NY? <span style="color:var(--gold);font-size:20px;">+</span></summary>
+          <p style="padding:0 24px 20px;color:var(--muted);font-size:15px;line-height:1.65;margin:0;">Our average response time is around 30 minutes anywhere in Rochester and Monroe County — including Greece, Irondequoit, Brighton, Pittsford, Henrietta, and Gates. We aim to be faster, never slower.</p>
+        </details>
+
+        <details style="background:var(--navy-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;">
+          <summary style="padding:20px 24px;font-weight:700;font-size:16px;color:var(--cream);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">Are you available 24/7 for emergency lockouts? <span style="color:var(--gold);font-size:20px;">+</span></summary>
+          <p style="padding:0 24px 20px;color:var(--muted);font-size:15px;line-height:1.65;margin:0;">Yes. Our emergency line runs 24 hours a day, 7 days a week — including nights, Saturdays, and holidays. Regular scheduled service runs Monday–Friday 8am–8pm, Saturday emergency calls only, and Sunday 9am–5pm.</p>
+        </details>
+
+        <details style="background:var(--navy-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;">
+          <summary style="padding:20px 24px;font-weight:700;font-size:16px;color:var(--cream);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">What is the difference between rekeying and replacing locks? <span style="color:var(--gold);font-size:20px;">+</span></summary>
+          <p style="padding:0 24px 20px;color:var(--muted);font-size:15px;line-height:1.65;margin:0;">Rekeying changes the internal pins of your existing lock so old keys no longer work — it's faster and cheaper than a full replacement. Lock replacement is better when the hardware is damaged, worn, or you want to upgrade to a higher-security lock. We'll tell you honestly which one you need.</p>
+        </details>
+
+        <details style="background:var(--navy-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;">
+          <summary style="padding:20px 24px;font-weight:700;font-size:16px;color:var(--cream);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">Should I rekey my locks after moving into a new house in Rochester? <span style="color:var(--gold);font-size:20px;">+</span></summary>
+          <p style="padding:0 24px 20px;color:var(--muted);font-size:15px;line-height:1.65;margin:0;">Yes. You can't know how many copies of the previous owner's key exist. Rekeying right after move-in is the simplest and most affordable way to secure your new home — and it usually takes less than an hour.</p>
+        </details>
+
+        <details style="background:var(--navy-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;">
+          <summary style="padding:20px 24px;font-weight:700;font-size:16px;color:var(--cream);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">How much does a locksmith cost in Rochester, NY? <span style="color:var(--gold);font-size:20px;">+</span></summary>
+          <p style="padding:0 24px 20px;color:var(--muted);font-size:15px;line-height:1.65;margin:0;">Cost depends on the service: lockouts, rekeying, and lock replacement each have different rates. We always give you an upfront price before starting — no surprise fees. Call <a href="tel:+15854549740" style="color:var(--gold-2);">(585) 454-9740</a> for a free estimate.</p>
+        </details>
+
+        <details style="background:var(--navy-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;">
+          <summary style="padding:20px 24px;font-weight:700;font-size:16px;color:var(--cream);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">Do you serve Greece, Irondequoit, Pittsford, and other suburbs? <span style="color:var(--gold);font-size:20px;">+</span></summary>
+          <p style="padding:0 24px 20px;color:var(--muted);font-size:15px;line-height:1.65;margin:0;">Yes — we cover all of Monroe County. Greece, Irondequoit, Brighton, Pittsford, Henrietta, Gates, and everywhere in between. If you're in the Rochester metro, we can reach you.</p>
+        </details>
+
       </div>
     </div>
   </section>
