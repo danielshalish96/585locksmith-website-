@@ -1,0 +1,32 @@
+[
+ {
+  "shape": "brand manual",
+  "theme": "studio",
+  "axes": "light/grotesk-heavy/warm",
+  "hero": "Banner",
+  "nav": "source banner over a sticky anchor bar",
+  "footer": "mast",
+  "imagery": "user own: 2 job photos, business card front and back; no library",
+  "photos": [],
+  "entry": "guides draw in once",
+  "fingerprint": "Hanging|Asymmetric spans|Hairline|Solid|Tightly cropped|None",
+  "sections": [
+   "hero:lockup construction",
+   "table:colour",
+   "band:contrast pair",
+   "bento:lockup on four grounds",
+   "rows:type",
+   "table:fix list",
+   "bento:in use",
+   "index:files",
+   "footer:mast"
+  ],
+  "signature": "the site's lock-tile lockup measured at Montserrat true metrics",
+  "waived": [],
+  "prompt": "design me a brand kit for 585locksmith.com",
+  "job": "download",
+  "draw": "8c1fe4",
+  "date": "2026-12-03",
+  "mode": "build"
+ }
+]

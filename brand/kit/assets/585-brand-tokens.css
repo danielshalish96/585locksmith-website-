@@ -1,0 +1,16 @@
+/* 585 Locksmith brand tokens. Web values read from 585locksmith.com on 3 December 2026; charcoal from the print files, light gold from the project logo file (585 Locksmith Logo.dc.html). */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Open+Sans:wght@400;600&display=swap");
+:root {
+  --585-gold: #9d6810;        /* oklch(56% .115 72), site --primary: buttons, links, "Locksmith" in the wordmark */
+  --585-on-gold: #fdfcf8;     /* text on gold */
+  --585-ink: #191b1d;         /* oklch(22% .006 250), site --foreground: text, "585" in the wordmark */
+  --585-paper: #faf8f2;       /* oklch(98% .008 90), site --background */
+  --585-cream: #f1ebde;       /* oklch(94% .018 85), site --muted */
+  --585-slate: #5d646b;       /* oklch(50% .014 250), site --muted-foreground */
+  --585-border: #e2ded5;      /* oklch(90% .012 85), site --border */
+  --585-charcoal: #20242c;    /* site shadows; the ground for print and social */
+  --585-gold-light: #c9a24b;  /* logo file: gold on charcoal (6.5:1; site gold there is 3.3:1) */
+  --585-warm-white: #faf7f0;  /* print files: text on charcoal */
+  --585-font-display: "Montserrat", system-ui, sans-serif;  /* 800: headings, wordmark, phone number */
+  --585-font-body: "Open Sans", system-ui, sans-serif;      /* 400 and 600: everything else */
+}
