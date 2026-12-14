@@ -1,0 +1,5 @@
+# One row per tracking number. label = where the number is used (it names the folder), phone = the tracking number,
+# ads = which ads get it: lockout, rekey, smart-lock, landlords, separated by spaces (blank = all four).
+# Lines starting with # are skipped. Then run: python build-ads.py
+label,phone,ads
+Yelp,(585) 844-5823,
