@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>585 Locksmith Meta ads, source</title>
 <!-- Source for the 585 Locksmith Meta (Facebook and Instagram) ads.
-     ?ad=lockout|rekey|smart-lock|landlords  &format=square (1080x1080), portrait (1080x1350) or story (1080x1920)  &phone= a tracking number.
+     ?ad=lockout|rekey|smart-lock|landlords|students|emergency  &format=square (1080x1080), portrait (1080x1350) or story (1080x1920)  &phone= a tracking number.
      Laid out at half size and exported at 2x. Story keeps the top 14% and bottom 20% clear for Instagram's own buttons.
-     Every claim on the images is on 585locksmith.com, except smart lock installs: confirm before running that ad.
+     Every claim on the images is on 585locksmith.com, except smart lock installs (confirm before running that ad) and the student 15% off, which is the owner's offer.
      Lock icon: Font Awesome Free 6.5.2, CC BY 4.0, https://fontawesome.com/license/free -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,6 +96,22 @@ body.story .call { gap: 14px; }
   "size": 46,
   "label": "Rekeys, lock changes, master keys:",
   "sub": "Across Rochester and Monroe County."
+ },
+ "students": {
+  "ground": "paper",
+  "head": "Students in Rochester?",
+  "gold": "Get 15% off.",
+  "size": 58,
+  "label": "Lockouts, rekeys and lock changes. Call:",
+  "sub": "Family-owned, not a call center."
+ },
+ "emergency": {
+  "ground": "charcoal",
+  "head": "Emergency lockout?",
+  "gold": "Call us 24/7.",
+  "size": 60,
+  "label": "Home, car or business, day or night:",
+  "sub": "Average arrival around 30 minutes."
  }
 };
   const q = new URLSearchParams(location.search), ad = ADS[q.get('ad') || 'lockout'];
@@ -106,7 +122,7 @@ body.story .call { gap: 14px; }
   document.querySelector('.head .gold').textContent = ad.gold;
   document.querySelector('.label').textContent = ad.label;
   document.querySelector('.sub-text').textContent = ad.sub;
-  // ?phone=5855550123 swaps in a tracking number. The tracking sets are built from meta-ads/numbers.csv.
+  // ?phone=5855550123 swaps in a tracking number. The tracking sets are built from ads/numbers.csv.
   const digits = (q.get('phone') || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
   if (digits.length === 10) document.querySelector('.phone').textContent = '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6);
 </script>

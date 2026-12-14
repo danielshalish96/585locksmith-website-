@@ -3,9 +3,9 @@
 Run from anywhere:  python build-ads.py
 Needs Microsoft Edge (or Chrome), Python with Pillow, and an internet connection for the fonts.
 
-For every row it writes a folder named after the label (Yelp, Google...), holding each chosen ad in three sizes
-(square 1080 x 1080, portrait 1080 x 1350, story 1080 x 1920) with the tracking number on the image,
-and ad-text.md: the ad text with the same number in place of (585) 454-9740.
+For every row it writes a folder named after the label (Meta, Yelp, Google...), holding each chosen ad in three sizes
+(square 1080 x 1080, portrait 1080 x 1350, story 1080 x 1920) with the tracking number on the image, plus the ad text
+with the same number. Every file name says the platform and the number, e.g. yelp-ad-lockout-square-1080x1080-585-844-5823.png.
 """
 import csv, re, shutil, subprocess, sys, tempfile, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / "585-meta-ad.html"
 COPY = HERE.parent / "585-meta-ads-copy.md"
 MAIN = "(585) 454-9740"
-ADS = ["lockout", "rekey", "smart-lock", "landlords"]
+ADS = ["lockout", "rekey", "smart-lock", "landlords", "students", "emergency"]
 FORMATS = {"square": (540, 540, "1080x1080"), "portrait": (540, 675, "1080x1350"), "story": (540, 960, "1080x1920")}
 
 def find_browser():
@@ -43,6 +43,9 @@ def render(job):
         sys.exit(f"{out.name} came out {im.size}, expected {(w * 2, h * 2)}.")
     return out
 
+# python build-ads.py students emergency  builds only those ads, for every row that has them
+ONLY = sys.argv[1:]
+
 def main():
     lines = [l for l in (HERE / "numbers.csv").read_text(encoding="utf-8").splitlines() if l.strip() and not l.lstrip().startswith("#")]
     rows = list(csv.DictReader(lines))
@@ -65,15 +68,17 @@ def main():
             sys.exit(f"Two rows share the label '{label}'.")
         seen.add(slug)
         folder = HERE / re.sub(r'[<>:"/\\|?*]+', "", label).strip()  # the folder keeps the label as written, e.g. Yelp
-        if folder.exists():
-            shutil.rmtree(folder)
-        folder.mkdir()
+        folder.mkdir(exist_ok=True)  # builds into the folder, replacing only the images it makes
         pretty = f"({digits[:3]}) {digits[3:6]}-{digits[6:]}"
-        text = COPY.read_text(encoding="utf-8").replace(MAIN, pretty)
-        (folder / "ad-text.md").write_text(f"<!-- Tracking set: {label}, {pretty} -->\n" + text, encoding="utf-8")
-        for ad in ads:
+        dashed = f"{digits[:3]}-{digits[3:6]}-{digits[6:]}"
+        # the ad text, with this platform's number, title and file names
+        text = COPY.read_text(encoding="utf-8").replace(MAIN, pretty).replace("585-454-9740", dashed)
+        text = text.replace("meta-ad-", f"{slug}-ad-").replace("In `ads/Meta/`", f"In `ads/{folder.name}/`")
+        text = re.sub(r"^# .*", f"# 585 Locksmith {label} ads, tracking number {pretty}", text, count=1)
+        (folder / f"{slug}-ad-text-{dashed}.md").write_text(text, encoding="utf-8")
+        for ad in [a for a in ads if not ONLY or a in ONLY]:
             for fmt, (_, _, size) in FORMATS.items():
-                jobs.append((ad, fmt, digits, folder / f"585-{slug}-ad-{ad}-{fmt}-{size}.png"))
+                jobs.append((ad, fmt, digits, folder / f"{slug}-ad-{ad}-{fmt}-{size}-{dashed}.png"))
         print(f"{label}: {pretty}, {', '.join(ads)}")
     print(f"Rendering {len(jobs)} images...")
     with ThreadPoolExecutor(4) as pool:
