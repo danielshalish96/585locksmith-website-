@@ -1,0 +1,4 @@
+# One row per card. label = where the card goes (it names the files), phone = the tracking number, name = optional (blank keeps Saul Tam).
+# Lines starting with # are skipped. Then run: python build-cards.py
+label,phone,name
+Main line,(585) 454-9740,
