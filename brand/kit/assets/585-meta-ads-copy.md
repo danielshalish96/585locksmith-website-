@@ -154,17 +154,17 @@ Made for Yelp: one 3:2 banner (1200 x 800).
 
 **Headline**
 ```
-We're Upgrading the Locks on 10 Rochester Homes. Want Yours to Be One?
+We're Upgrading the Locks on 10 Rochester Homes Before the Year Ends. Want Yours to Be One?
 ```
 
 **Primary text**
 ```
-We're upgrading the locks on 10 Rochester homes, and we want yours to be one of them. New locks, rekeys and lock changes from real local locksmiths, family-owned, not a call center. Upfront price before we start. Only 10 spots: call (585) 454-9740 to claim yours.
+We're upgrading the locks on 10 Rochester homes before the end of the year, and we want yours to be one of them. New locks, rekeys and lock changes from real local locksmiths, family-owned, not a call center. Upfront price before we start. Only 10 spots, until December 31: call (585) 454-9740 to claim yours.
 ```
 
-**Description:** `Only 10 spots: lock upgrades in Rochester`
+**Description:** `Only 10 spots, until December 31`
 
-**Confirm:** what the 10 get (a discount, a free check, a set price?). Add it to the text if there is one, and stop the ad once the 10 are booked.
+**Confirm:** what the 10 get (a discount, a free check, a set price?). Add it to the text if there is one, and stop the ad once the 10 are booked or on December 31, whichever comes first.
 
 ---
 
