@@ -1,6 +1,6 @@
 # 585 Locksmith Meta ads: text to paste into Ads Manager
 
-Seven ads, each in three sizes (the homeowners ad in square and a 3:2 banner). Every claim on the images and in the text below is on 585locksmith.com, except where marked **Confirm**. All of them use **Call now** (click-to-call), number (585) 454-9740.
+Seven ads, each in three sizes (the homeowners ad as one 3:2 banner). Every claim on the images and in the text below is on 585locksmith.com, except where marked **Confirm**. All of them use **Call now** (click-to-call), number (585) 454-9740.
 
 ## What I changed from the drafts, and why
 
@@ -27,7 +27,7 @@ In `ads/Meta/`. Each file name says the platform and the tracking number on it.
 | 5. Landlords and property managers | `meta-ad-landlords-square-1080x1080-585-454-9740.png` | `meta-ad-landlords-portrait-1080x1350-585-454-9740.png` | `meta-ad-landlords-story-1080x1920-585-454-9740.png` |
 | 6. Students, 15% off | `meta-ad-students-square-1080x1080-585-454-9740.png` | `meta-ad-students-portrait-1080x1350-585-454-9740.png` | `meta-ad-students-story-1080x1920-585-454-9740.png` |
 | 7. Emergency lockout, 24/7 | `meta-ad-emergency-square-1080x1080-585-454-9740.png` | `meta-ad-emergency-portrait-1080x1350-585-454-9740.png` | `meta-ad-emergency-story-1080x1920-585-454-9740.png` |
-| 8. 10 homeowners, lock upgrades (Yelp) | `meta-ad-homeowners-square-1080x1080-585-454-9740.png` | banner 3:2: `meta-ad-homeowners-landscape-1200x800-585-454-9740.png` | |
+| 8. 10 homeowners, lock upgrades (Yelp) | one banner, 3:2: `meta-ad-homeowners-landscape-1200x800-585-454-9740.png` | | |
 
 In Ads Manager choose "Customise for each placement": the square or 4:5 image for feeds, the story image for Stories and Reels.
 
@@ -150,19 +150,19 @@ Locked out of your home, car or business? We answer 24/7, day or night. Average 
 
 ## 8. 10 homeowners, lock upgrades
 
-Made for Yelp: square and a 3:2 banner (1200 x 800).
+Made for Yelp: one 3:2 banner (1200 x 800).
 
 **Headline**
 ```
-We're Looking for 10 Homeowners Who Need to Upgrade Their Locks.
+We're Upgrading the Locks on 10 Rochester Homes. Want Yours to Be One?
 ```
 
 **Primary text**
 ```
-We're looking for 10 homeowners in Rochester who need to upgrade their locks. New locks, rekeys and lock changes from real local locksmiths, family-owned, not a call center. Upfront price before we start. Call (585) 454-9740.
+We're upgrading the locks on 10 Rochester homes, and we want yours to be one of them. New locks, rekeys and lock changes from real local locksmiths, family-owned, not a call center. Upfront price before we start. Only 10 spots: call (585) 454-9740 to claim yours.
 ```
 
-**Description:** `Lock upgrades for 10 Rochester homeowners`
+**Description:** `Only 10 spots: lock upgrades in Rochester`
 
 **Confirm:** what the 10 get (a discount, a free check, a set price?). Add it to the text if there is one, and stop the ad once the 10 are booked.
 
