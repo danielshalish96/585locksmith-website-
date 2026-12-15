@@ -4,7 +4,7 @@ Run from anywhere:  python build-ads.py
 Needs Microsoft Edge (or Chrome), Python with Pillow, and an internet connection for the fonts.
 
 For every row it writes a folder named after the label (Meta, Yelp, Google...), holding each chosen ad in three sizes
-(square 1080 x 1080, portrait 1080 x 1350, story 1080 x 1920) with the tracking number on the image, plus the ad text
+(square 1080 x 1080, portrait 1080 x 1350, story 1080 x 1920; landscape 1200 x 800 when asked for) with the tracking number on the image, plus the ad text
 with the same number. Every file name says the platform and the number, e.g. yelp-ad-lockout-square-1080x1080-585-844-5823.png.
 """
 import csv, re, shutil, subprocess, sys, tempfile, urllib.parse
@@ -16,8 +16,9 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / "585-meta-ad.html"
 COPY = HERE.parent / "585-meta-ads-copy.md"
 MAIN = "(585) 454-9740"
-ADS = ["lockout", "rekey", "smart-lock", "landlords", "students", "emergency"]
-FORMATS = {"square": (540, 540, "1080x1080"), "portrait": (540, 675, "1080x1350"), "story": (540, 960, "1080x1920")}
+ADS = ["lockout", "rekey", "smart-lock", "landlords", "students", "emergency", "homeowners"]
+FORMATS = {"square": (540, 540, "1080x1080"), "portrait": (540, 675, "1080x1350"), "story": (540, 960, "1080x1920"), "landscape": (600, 400, "1200x800")}
+DEFAULT_FORMATS = ["square", "portrait", "story"]
 
 def find_browser():
     for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -43,8 +44,13 @@ def render(job):
         sys.exit(f"{out.name} came out {im.size}, expected {(w * 2, h * 2)}.")
     return out
 
-# python build-ads.py students emergency  builds only those ads, for every row that has them
-ONLY = sys.argv[1:]
+# Narrow a build with any mix of ad names, sizes and platform labels, e.g.
+#   python build-ads.py homeowners square landscape yelp
+# builds only the homeowners ad, square and as a 3:2 banner, for Yelp only.
+ARGS = [a.lower() for a in sys.argv[1:]]
+ONLY = [a for a in ARGS if a in ADS]
+ONLY_FORMATS = [a for a in ARGS if a in FORMATS] or DEFAULT_FORMATS
+ONLY_ROWS = [a for a in ARGS if a not in ADS and a not in FORMATS]
 
 def main():
     lines = [l for l in (HERE / "numbers.csv").read_text(encoding="utf-8").splitlines() if l.strip() and not l.lstrip().startswith("#")]
@@ -52,6 +58,10 @@ def main():
     if not rows:
         sys.exit("numbers.csv has no rows yet: add one line per tracking number under the header.")
     jobs, seen = [], set()
+    if ONLY_ROWS:
+        rows = [r for r in rows if (r.get("label") or "").strip().lower() in ONLY_ROWS]
+        if not rows:
+            sys.exit(f"No row in numbers.csv is labelled {', '.join(ONLY_ROWS)}.")
     for row in rows:
         label, phone = (row.get("label") or "").strip(), (row.get("phone") or "").strip()
         ads = (row.get("ads") or "").split() or ADS
@@ -77,7 +87,8 @@ def main():
         text = re.sub(r"^# .*", f"# 585 Locksmith {label} ads, tracking number {pretty}", text, count=1)
         (folder / f"{slug}-ad-text-{dashed}.md").write_text(text, encoding="utf-8")
         for ad in [a for a in ads if not ONLY or a in ONLY]:
-            for fmt, (_, _, size) in FORMATS.items():
+            for fmt in ONLY_FORMATS:
+                size = FORMATS[fmt][2]
                 jobs.append((ad, fmt, digits, folder / f"{slug}-ad-{ad}-{fmt}-{size}-{dashed}.png"))
         print(f"{label}: {pretty}, {', '.join(ads)}")
     print(f"Rendering {len(jobs)} images...")

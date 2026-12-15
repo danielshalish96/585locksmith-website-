@@ -1,5 +1,5 @@
 # One row per tracking number. label = the platform (it names the folder and starts every file name), phone = the tracking number,
-# ads = which ads get it: lockout, rekey, smart-lock, landlords, students, emergency, separated by spaces (blank = all of them).
+# ads = which ads get it: lockout, rekey, smart-lock, landlords, students, emergency, homeowners, separated by spaces (blank = all of them).
 # Lines starting with # are skipped. Then run: python build-ads.py
 label,phone,ads
 Meta,(585) 454-9740,

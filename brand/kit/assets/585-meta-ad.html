@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>585 Locksmith Meta ads, source</title>
 <!-- Source for the 585 Locksmith Meta (Facebook and Instagram) ads.
-     ?ad=lockout|rekey|smart-lock|landlords|students|emergency  &format=square (1080x1080), portrait (1080x1350) or story (1080x1920)  &phone= a tracking number.
+     ?ad=lockout|rekey|smart-lock|landlords|students|emergency|homeowners  &format=square (1080x1080), portrait (1080x1350) story (1080x1920) or landscape (1200x800, a 3:2 banner)  &phone= a tracking number.
      Laid out at half size and exported at 2x. Story keeps the top 14% and bottom 20% clear for Instagram's own buttons.
      Every claim on the images is on 585locksmith.com, except smart lock installs (confirm before running that ad) and the student 15% off, which is the owner's offer.
      Lock icon: Font Awesome Free 6.5.2, CC BY 4.0, https://fontawesome.com/license/free -->
@@ -24,6 +24,15 @@ body.paper, body.cream { --bg: var(--paper); --fg: var(--ink); --accent: var(--g
 body.cream { --bg: var(--cream); }
 body.portrait { --h: 675px; --pad-top: 52px; --pad-bottom: 52px; }
 body.story { --h: 960px; --pad-top: 150px; --pad-bottom: 200px; }
+/* landscape 3:2 banner (1200 x 800): the headline steps down, the phone sits beside its label */
+body.landscape { --w: 600px; --h: 400px; --pad-top: 30px; --pad-bottom: 30px; }
+body.landscape .lockup { width: 170px; }
+body.landscape .head { font-size: calc(var(--head) * .76); }
+body.landscape .call { grid-template-columns: auto 1fr; align-items: end; column-gap: 18px; row-gap: 8px; }
+body.landscape .label { grid-column: 1 / -1; }
+body.landscape .phone { font-size: 34px; padding: 13px 18px 12px; border-radius: 18px; }
+body.landscape .sub { padding-bottom: 6px; font-size: 14px; }
+body.landscape .sub b { display: block; margin-top: 2px; } /* the web address gets its own line beside the phone */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--bg); overflow: hidden; }
 .ad { width: var(--w); height: var(--h); background: var(--bg); color: var(--fg);
@@ -104,6 +113,14 @@ body.story .call { gap: 14px; }
   "size": 58,
   "label": "Lockouts, rekeys and lock changes. Call:",
   "sub": "Family-owned, not a call center."
+ },
+ "homeowners": {
+  "ground": "charcoal",
+  "head": "We’re looking for 10 homeowners",
+  "gold": "who need to upgrade their locks.",
+  "size": 42,
+  "label": "New locks, rekeys and lock changes. Call:",
+  "sub": "Upfront price before we start."
  },
  "emergency": {
   "ground": "charcoal",
